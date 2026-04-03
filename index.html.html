@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+<title>Shaadi Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--cy:#0e7c7b;--cyd:#095c5b;--cyl:#e0f4f4;--cym:#1a9e9d;--cr:#fdf6ec;--ch:#f5e6c8;--chd:#e8d0a0;--tx:#1a2e2e;--txm:#3d5454;--txl:#7a9494;--wh:#ffffff;--dg:#c0392b;--dgl:#fdecea;--sg:#1a7a4a;--sgl:#e8f5ee;--wn:#b87333;--wnl:#fef5e4;--bd:#d4e8e8;--sh:0 2px 12px rgba(14,124,123,0.08)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--tx);min-height:100vh;overflow-x:hidden}
+.sc{display:none;min-height:100vh;flex-direction:column}.sc.active{display:flex}
+#ls{background:linear-gradient(160deg,var(--cyd) 0%,var(--cy) 50%,var(--cym) 100%);align-items:center;justify-content:center;padding:2rem 1.5rem}
+.lb{background:var(--cr);border-radius:24px;padding:2.5rem 2rem;width:100%;max-width:380px;text-align:center}
+.blogo{width:64px;height:64px;background:var(--cy);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
+.blogo svg{width:32px;height:32px;fill:var(--cr)}
+.brand{font-family:'Playfair Display',serif;font-size:26px;color:var(--cyd);margin-bottom:4px}
+.bsub{font-size:13px;color:var(--txl);margin-bottom:1.5rem}
+.ltog{display:flex;background:var(--cyl);border-radius:99px;padding:3px;margin-bottom:1.5rem;gap:3px}
+.lbtn{flex:1;padding:7px;border:none;border-radius:99px;font-size:13px;font-weight:500;cursor:pointer;background:transparent;color:var(--txm);transition:.2s}
+.lbtn.active{background:var(--cy);color:var(--wh)}
+.fl{font-size:12px;font-weight:500;color:var(--txm);margin-bottom:5px;display:block;text-align:left}
+.li{width:100%;padding:12px 16px;border:1.5px solid var(--bd);border-radius:12px;font-size:15px;background:var(--wh);color:var(--tx);margin-bottom:12px;font-family:'DM Sans',sans-serif;outline:none;transition:.2s}
+.li:focus{border-color:var(--cy)}
+.llb{width:100%;padding:14px;background:var(--cy);color:var(--wh);border:none;border-radius:12px;font-size:15px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s;margin-bottom:10px}
+.llb:active{transform:scale(0.98)}
+.div{display:flex;align-items:center;gap:10px;margin:12px 0;color:var(--txl);font-size:12px}
+.div::before,.div::after{content:'';flex:1;height:1px;background:var(--bd)}
+.em{color:var(--dg);font-size:13px;margin-top:4px;text-align:center}
+.tb{background:var(--cyd);padding:1rem 1.25rem 0;position:sticky;top:0;z-index:100}
+.tr{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;flex-wrap:wrap;gap:6px}
+.tt{font-family:'Playfair Display',serif;color:var(--cr);font-size:18px}
+.trt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ub{background:rgba(255,255,255,0.15);color:var(--cr);font-size:12px;padding:5px 12px;border-radius:99px;font-weight:500}
+.ab{background:var(--ch);color:var(--cyd);font-size:11px;padding:3px 10px;border-radius:99px;font-weight:500}
+.lm{display:flex;background:rgba(255,255,255,0.15);border-radius:99px;padding:2px}
+.lm button{border:none;background:transparent;color:rgba(255,255,255,0.7);font-size:11px;padding:4px 8px;border-radius:99px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.lm button.active{background:var(--wh);color:var(--cyd);font-weight:500}
+.lgb{border:none;background:rgba(255,255,255,0.15);color:var(--cr);font-size:12px;padding:5px 10px;border-radius:8px;cursor:pointer}
+.nt{display:flex;overflow-x:auto;gap:2px;scrollbar-width:none}
+.nt::-webkit-scrollbar{display:none}
+.ntb{flex-shrink:0;padding:8px 12px;border:none;background:transparent;color:rgba(255,255,255,0.6);font-size:12px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;font-family:'DM Sans',sans-serif;transition:.2s;white-space:nowrap}
+.ntb.active{color:var(--ch);border-bottom-color:var(--ch)}
+.mc{flex:1;padding:1.25rem;max-width:640px;margin:0 auto;width:100%}
+.sec{display:none}.sec.active{display:block}
+.stit{font-size:18px;font-weight:500;color:var(--cyd);margin-bottom:1rem;font-family:'Playfair Display',serif}
+.sg2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:1rem}
+.sg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem}
+.sb{background:var(--cyl);border-radius:12px;padding:.75rem;text-align:center}
+.sb.w{background:var(--wnl)}.sb.d{background:var(--dgl)}.sb.s{background:var(--sgl)}
+.sn{font-size:18px;font-weight:500;color:var(--cyd)}.sn.w{color:var(--wn)}.sn.d{color:var(--dg)}.sn.s{color:var(--sg)}
+.sl{font-size:11px;color:var(--txm);margin-top:2px}
+.fg{margin-bottom:10px}
+.fi,.fs,.fta{width:100%;padding:11px 14px;border:1.5px solid var(--bd);border-radius:10px;font-size:14px;background:var(--wh);color:var(--tx);font-family:'DM Sans',sans-serif;outline:none;transition:.2s}
+.fi:focus,.fs:focus,.fta:focus{border-color:var(--cy)}
+.fta{resize:vertical;min-height:70px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{padding:10px 18px;border:none;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s}
+.btn:active{transform:scale(0.97)}
+.bp{background:var(--cy);color:var(--wh);width:100%}.bp:active{background:var(--cyd)}
+.bsm{padding:6px 12px;font-size:12px;border-radius:8px;width:auto}
+.bd2{background:var(--dgl);color:var(--dg)}.bs2{background:var(--sgl);color:var(--sg)}.bw2{background:var(--wnl);color:var(--wn)}.bi{background:var(--cyl);color:var(--cyd)}
+.it{background:var(--wh);border:1px solid var(--bd);border-radius:12px;padding:1rem;margin-bottom:8px}
+.it.ov{border-color:var(--dg);background:#fffafa}.it.pa{border-color:var(--wn);background:#fffdf7}
+.itp{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.iti{font-size:14px;font-weight:500;color:var(--tx);flex:1}.iti.done{text-decoration:line-through;color:var(--txl)}
+.im{font-size:12px;color:var(--txl);margin-top:5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{font-size:11px;padding:3px 9px;border-radius:99px;font-weight:500;white-space:nowrap}
+.bh{background:#fdecea;color:#a93226}.bm2{background:#fef5e4;color:#8a6224}.bl2{background:#e8f8f0;color:#1a7a4a}
+.br{background:var(--cyl);color:var(--cyd)}.bc{background:var(--ch);color:var(--wn)}
+.bw3{background:var(--wnl);color:var(--wn)}.bdd{background:var(--dgl);color:var(--dg)}.bss{background:var(--sgl);color:var(--sg)}
+.chk{width:20px;height:20px;border-radius:50%;border:2px solid var(--bd);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:transparent;transition:.2s;margin-top:2px}
+.chk.done{background:var(--sg);border-color:var(--sg)}
+.db{background:transparent;border:none;color:var(--txl);font-size:18px;cursor:pointer;padding:2px 6px;border-radius:6px;line-height:1;flex-shrink:0}
+.db:hover{color:var(--dg);background:var(--dgl)}
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--txl);font-size:14px}
+.tbar{background:var(--cyd);color:var(--cr);border-radius:12px;padding:.875rem 1.25rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center}
+.tlbl{font-size:12px;opacity:.8}.tamt{font-size:20px;font-weight:500;font-family:'Playfair Display',serif}
+.as{background:var(--cyl);border-radius:16px;padding:1.25rem;margin-bottom:1.25rem;border:1px dashed var(--cy)}
+.at{font-size:13px;font-weight:500;color:var(--cyd);margin-bottom:.75rem}
+.vc{background:var(--wh);border:1px solid var(--bd);border-radius:14px;padding:1rem;margin-bottom:10px}
+.vc.ds{border-color:var(--dg)}
+.vn{font-size:15px;font-weight:500;color:var(--tx)}.vct{font-size:12px;color:var(--txl);margin-top:2px}
+.vr{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid var(--bd)}
+.vr:last-child{border-bottom:none}.vlb{color:var(--txl)}.vv{font-weight:500;color:var(--tx)}
+.ec{background:var(--wh);border-left:4px solid var(--cy);border-radius:12px;padding:1rem 1.25rem;margin-bottom:10px;box-shadow:var(--sh)}
+.er{font-size:16px;font-weight:500;color:var(--cyd);font-family:'Playfair Display',serif}
+.ecd{font-size:12px;font-weight:500;padding:3px 10px;border-radius:99px;display:inline-block;margin-top:4px}
+.cs{background:var(--dgl);color:var(--dg)}.cn{background:var(--wnl);color:var(--wn)}.co{background:var(--sgl);color:var(--sg)}.cp{background:#f0f0f0;color:#888}
+.nc{background:var(--ch);border-radius:12px;padding:.875rem 1rem;margin-bottom:8px}
+.ntx{font-size:14px;color:var(--tx);line-height:1.5}.nmt{font-size:11px;color:var(--txm);margin-top:6px}
+.ai{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}.ai:last-child{border-bottom:none}
+.ad{width:8px;height:8px;border-radius:50%;background:var(--cy);flex-shrink:0;margin-top:5px}
+.at2{font-size:13px;color:var(--tx)}.at3{font-size:11px;color:var(--txl);margin-top:2px}
+.dba{background:var(--dgl);border-radius:10px;padding:.75rem 1rem;margin-bottom:8px;border:1px solid var(--dg);font-size:13px;color:var(--dg)}
+.dbw{background:var(--wnl);border-radius:10px;padding:.75rem 1rem;margin-bottom:8px;border:1px solid #e0a060;font-size:13px;color:var(--wn)}
+.dbe{background:var(--wh);border-radius:10px;padding:.75rem 1rem;margin-bottom:8px;border:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center}
+.mov{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:200;align-items:center;justify-content:center;padding:1.5rem}
+.mov.open{display:flex}
+.modal{background:var(--cr);border-radius:20px;width:100%;max-width:500px;max-height:85vh;overflow-y:auto;padding:1.5rem}
+.mtit{font-family:'Playfair Display',serif;font-size:18px;color:var(--cyd);margin-bottom:1rem}
+.mclose{float:right;background:none;border:none;font-size:20px;cursor:pointer;color:var(--txl);margin-top:-4px}
+.shi{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}.shi:last-child{border-bottom:none}
+.shi input[type=checkbox]{width:18px;height:18px;accent-color:var(--cy);cursor:pointer}
+.shi label{font-size:14px;color:var(--tx);flex:1;cursor:pointer}.shi label.bought{text-decoration:line-through;color:var(--txl)}
+.ps{background:var(--wh);border-radius:12px;padding:1rem;margin-bottom:12px;border:1px solid var(--bd)}
+.ps h3{font-size:14px;font-weight:500;color:var(--cyd);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+.ld{text-align:center;padding:2rem;color:var(--txl);font-size:13px}
+.otg{background:var(--dgl);color:var(--dg);font-size:11px;padding:2px 8px;border-radius:99px;font-weight:500}
+.acktg{background:var(--sgl);color:var(--sg);font-size:11px;padding:2px 8px;border-radius:99px;font-weight:500}
+.pktg{background:var(--wnl);color:var(--wn);font-size:11px;padding:2px 8px;border-radius:99px;font-weight:500}
+.lrow{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+</style>
+</head>
+<body>
+
+<div class="sc active" id="ls">
+  <div class="lb">
+    <div class="blogo"><svg viewBox="0 0 24 24"><path d="M12 21.7C5.6 17.4 2 13.1 2 9.5 2 6.4 4.4 4 7.5 4c1.8 0 3.5.9 4.5 2.3C13 4.9 14.7 4 16.5 4 19.6 4 22 6.4 22 9.5c0 3.6-3.6 7.9-10 12.2z"/></svg></div>
+    <div class="brand">Shaadi Planner</div>
+    <div class="bsub">Bride's Family — Shared App</div>
+    <div class="ltog">
+      <button class="lbtn active" onclick="setLang('en',this)">English</button>
+      <button class="lbtn" onclick="setLang('hi',this)">हिन्दी</button>
+    </div>
+    <div class="fg"><div class="fl">Aapka Naam / Your Name</div><input class="li" type="text" id="ln" placeholder="e.g. Priya, Chacha Ji..."/></div>
+    <button class="llb" onclick="loginMember()">App Mein Jaao / Enter App</button>
+    <div class="div">Admin Login</div>
+    <div class="fg"><div class="fl">Admin Password</div><input class="li" type="password" id="lp" placeholder="Admin password..."/></div>
+    <button class="llb" style="background:var(--cyd)" onclick="loginAdmin()">Admin Login</button>
+    <div class="em" id="lerr"></div>
+  </div>
+</div>
+
+<div class="sc" id="as">
+  <div class="tb">
+    <div class="tr">
+      <div class="tt">Shaadi Planner</div>
+      <div class="trt">
+        <div class="lm"><button onclick="setAL('en',this)" class="active">EN</button><button onclick="setAL('hi',this)">HI</button></div>
+        <span class="ub" id="aun">—</span>
+        <span class="ab" id="aab" style="display:none">Admin</span>
+        <button class="lgb" onclick="logout()">↩</button>
+      </div>
+    </div>
+    <div class="nt">
+      <button class="ntb active" onclick="sw('db',this)">🏠 Home</button>
+      <button class="ntb" onclick="sw('tasks',this)">✅ Tasks</button>
+      <button class="ntb" onclick="sw('kharcha',this)">💰 Kharcha</button>
+      <button class="ntb" onclick="sw('vendors',this)">🏪 Vendors</button>
+      <button class="ntb" onclick="sw('events',this)">🎉 Events</button>
+      <button class="ntb" onclick="sw('notes',this)">📝 Notes</button>
+      <button class="ntb atb" onclick="sw('clothes',this)" style="display:none">👗 Clothes</button>
+      <button class="ntb atb" onclick="sw('guests',this)" style="display:none">👥 Guests</button>
+      <button class="ntb atb" onclick="sw('actlog',this)" style="display:none">📋 Log</button>
+      <button class="ntb atb" onclick="sw('print',this)" style="display:none">🖨️ Print</button>
+    </div>
+  </div>
+  <div class="mc">
+
+    <div class="sec active" id="sec-db">
+      <div class="stit">Aaj Ka Overview</div>
+      <div class="sg2" id="db-sum"></div>
+      <div id="db-alerts"></div>
+      <div id="db-up"></div>
+    </div>
+
+    <div class="sec" id="sec-tasks">
+      <div class="sg3" id="t-sum"></div>
+      <div class="as">
+        <div class="at">+ Naya Kaam / Add Task</div>
+        <div class="fg"><input class="fi" id="t-tit" placeholder="Kaam / Task..."/></div>
+        <div class="fr">
+          <div class="fg"><select class="fs" id="t-ras"><option>Ganesh Ji Invitation</option><option>Vinayak Sthapana</option><option>Lagan</option><option>Haldi</option><option>Mehendi</option><option>Sangeet</option><option>Kalash Poojan</option><option>Bachelor's Party</option><option>Patla of Bride</option><option>Varmala</option><option>Pheras</option><option>General</option></select></div>
+          <div class="fg"><select class="fs" id="t-pri"><option value="high">High / Zaruri</option><option value="med" selected>Medium</option><option value="low">Low</option></select></div>
+        </div>
+        <div class="fr">
+          <div class="fg"><input class="fi" type="date" id="t-dt"/></div>
+          <div class="fg"><input class="fi" type="time" id="t-tm"/></div>
+        </div>
+        <div class="fg"><input class="fi" id="t-asgn" placeholder="Assigned to / Kisko?"/></div>
+        <button class="btn bp" onclick="addTask()">+ Task Jodo</button>
+      </div>
+      <div id="t-list"><div class="ld">Loading...</div></div>
+    </div>
+
+    <div class="sec" id="sec-kharcha">
+      <div class="tbar"><div><div class="tlbl">Total Kharcha</div><div class="tamt" id="k-gt">₹0</div></div><div style="text-align:right"><div class="tlbl">Mera Kharcha</div><div class="tamt" id="k-mt">₹0</div></div></div>
+      <div class="as">
+        <div class="at">+ Kharcha Jodo</div>
+        <div class="fg"><input class="fi" id="k-dsc" placeholder="Kya kharcha hua..."/></div>
+        <div class="fr">
+          <div class="fg"><input class="fi" type="number" id="k-amt" placeholder="Amount ₹"/></div>
+          <div class="fg"><select class="fs" id="k-cat"><option>Venue</option><option>Catering</option><option>Decoration</option><option>Clothes</option><option>Jewelry</option><option>Mehendi</option><option>Music/DJ</option><option>Photography</option><option>Transport</option><option>Gifts</option><option>Pandit Ji</option><option>Other</option></select></div>
+        </div>
+        <div class="fg"><select class="fs" id="k-ras"><option>Ganesh Ji Invitation</option><option>Vinayak Sthapana</option><option>Lagan</option><option>Haldi</option><option>Mehendi</option><option>Sangeet</option><option>Kalash Poojan</option><option>Bachelor's Party</option><option>Patla of Bride</option><option>Varmala</option><option>Pheras</option><option>General</option></select></div>
+        <button class="btn bp" onclick="addKharcha()">+ Kharcha Jodo</button>
+      </div>
+      <div id="k-list"><div class="ld">Loading...</div></div>
+    </div>
+
+    <div class="sec" id="sec-vendors">
+      <div class="as" id="v-addf" style="display:none">
+        <div class="at">+ Vendor Jodo</div>
+        <div class="fr"><div class="fg"><input class="fi" id="v-nm" placeholder="Vendor name..."/></div><div class="fg"><select class="fs" id="v-cat"><option>Caterer</option><option>Photographer</option><option>Decorator</option><option>DJ/Music</option><option>Tent/Mandap</option><option>Makeup Artist</option><option>Pandit Ji</option><option>Transport</option><option>Florist</option><option>Jeweler</option><option>Cloth Merchant</option><option>Other</option></select></div></div>
+        <div class="fr"><div class="fg"><input class="fi" id="v-ph" placeholder="Phone..."/></div><div class="fg"><select class="fs" id="v-ras"><option>Ganesh Ji Invitation</option><option>Vinayak Sthapana</option><option>Lagan</option><option>Haldi</option><option>Mehendi</option><option>Sangeet</option><option>Kalash Poojan</option><option>Bachelor's Party</option><option>Patla of Bride</option><option>Varmala</option><option>Pheras</option><option>General</option></select></div></div>
+        <div class="fr"><div class="fg"><input class="fi" type="number" id="v-tot" placeholder="Total ₹"/></div><div class="fg"><input class="fi" type="number" id="v-adv" placeholder="Advance ₹"/></div></div>
+        <div class="fr"><div class="fg"><label class="fl">Advance Date</label><input class="fi" type="date" id="v-adt"/></div><div class="fg"><label class="fl">Due Date</label><input class="fi" type="date" id="v-ddt"/></div></div>
+        <div class="fg"><input class="fi" id="v-mn" placeholder="Menu / Details..."/></div>
+        <div class="fg"><textarea class="fta" id="v-nt" placeholder="Admin notes..."></textarea></div>
+        <button class="btn bp" onclick="addVendor()">+ Vendor Jodo</button>
+      </div>
+      <div id="v-list"><div class="ld">Loading...</div></div>
+    </div>
+
+    <div class="sec" id="sec-events">
+      <div class="as" id="e-addf" style="display:none">
+        <div class="at">+ Event / Rasam Jodo</div>
+        <div class="fr"><div class="fg"><select class="fs" id="e-ras"><option>Ganesh Ji Invitation</option><option>Vinayak Sthapana</option><option>Lagan</option><option>Haldi</option><option>Mehendi</option><option>Sangeet</option><option>Kalash Poojan</option><option>Bachelor's Party</option><option>Patla of Bride</option><option>Varmala</option><option>Pheras</option></select></div><div class="fg"><input class="fi" type="date" id="e-dt"/></div></div>
+        <div class="fr"><div class="fg"><input class="fi" type="time" id="e-tm"/></div><div class="fg"><input class="fi" id="e-vn" placeholder="Venue / Jagah..."/></div></div>
+        <div class="fr"><div class="fg"><input class="fi" id="e-rsp" placeholder="Responsible..."/></div><div class="fg"><input class="fi" id="e-dr" placeholder="Dress code..."/></div></div>
+        <div class="fg"><textarea class="fta" id="e-dtl" placeholder="Event details..."></textarea></div>
+        <button class="btn bp" onclick="addEvent()">+ Event Jodo</button>
+      </div>
+      <div id="e-list"><div class="ld">Loading...</div></div>
+    </div>
+
+    <div class="sec" id="sec-notes">
+      <div class="as"><div class="at">+ Note / Sujhaav</div><div class="fg"><textarea class="fta" id="n-txt" placeholder="Apna note likhein..."></textarea></div><button class="btn bp" onclick="addNote()">+ Note Jodo</button></div>
+      <div id="n-list"><div class="ld">Loading...</div></div>
+    </div>
+
+    <div class="sec" id="sec-clothes">
+      <div class="as">
+        <div class="at">+ Kapde / Jewelry Item</div>
+        <div class="fr"><div class="fg"><input class="fi" id="cl-it" placeholder="Item name..."/></div><div class="fg"><select class="fs" id="cl-cat"><option>Bridal Lehenga</option><option>Bridal Jewelry</option><option>Family Clothes</option><option>Accessories</option><option>Shoes</option><option>Groom Clothes</option><option>Other</option></select></div></div>
+        <div class="fr"><div class="fg"><input class="fi" type="number" id="cl-am" placeholder="Amount ₹"/></div><div class="fg"><input class="fi" id="cl-nt" placeholder="Notes..."/></div></div>
+        <button class="btn bp" onclick="addClothes()">+ Add Item</button>
+      </div>
+      <div id="cl-list"><div class="ld">Loading...</div></div>
+    </div>
+
+    <div class="sec" id="sec-guests">
+      <div class="as">
+        <div class="at">+ Guest Count (Approx)</div>
+        <div class="fr"><div class="fg"><select class="fs" id="gc-ras"><option>Ganesh Ji Invitation</option><option>Vinayak Sthapana</option><option>Lagan</option><option>Haldi</option><option>Mehendi</option><option>Sangeet</option><option>Kalash Poojan</option><option>Bachelor's Party</option><option>Patla of Bride</option><option>Varmala</option><option>Pheras</option></select></div><div class="fg"><input class="fi" type="number" id="gc-cnt" placeholder="No. of guests..."/></div></div>
+        <div class="fg"><input class="fi" id="gc-nt" placeholder="Notes (veg/non-veg etc.)"/></div>
+        <button class="btn bp" onclick="addGuest()">+ Save Count</button>
+      </div>
+      <div id="gc-list"><div class="ld">Loading...</div></div>
+    </div>
+
+    <div class="sec" id="sec-actlog">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><div class="stit" style="margin:0">Activity Log</div><button class="btn bd2 bsm" onclick="clearLog()">Clear</button></div>
+      <div id="al-list"><div class="ld">Loading...</div></div>
+    </div>
+
+    <div class="sec" id="sec-print">
+      <div style="display:flex;gap:10px;margin-bottom:1rem;flex-wrap:wrap">
+        <button class="btn bp bsm" onclick="window.print()">🖨️ Print</button>
+        <button class="btn bi bsm" onclick="expTxt()">📥 Export</button>
+      </div>
+      <div id="pr-cnt"><div class="ld">Loading...</div></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="mov" id="ev-mod">
+  <div class="modal">
+    <button class="mclose" onclick="cm('ev-mod')">✕</button>
+    <div class="mtit" id="ev-mod-tit">Event Details</div>
+    <div id="ev-mod-body"></div>
+    <div style="margin-top:1rem"><div class="at">Comment / Sujhaav</div><div class="fg"><textarea class="fta" id="ev-cmt" placeholder="Comment likhein..."></textarea></div><button class="btn bp" onclick="addEvCmt()">+ Comment Jodo</button></div>
+    <div id="ev-cmts" style="margin-top:1rem"></div>
+  </div>
+</div>
+
+<div class="mov" id="sh-mod">
+  <div class="modal">
+    <button class="mclose" onclick="cm('sh-mod')">✕</button>
+    <div class="mtit" id="sh-mod-tit">Shopping List</div>
+    <div id="sh-mod-body"></div>
+    <div id="sh-add" style="display:none;margin-top:1rem">
+      <div class="as"><div class="at">+ Item Jodo</div>
+        <div class="fr"><div class="fg"><input class="fi" id="sh-it" placeholder="Item name..."/></div><div class="fg"><input class="fi" id="sh-asgn" placeholder="Assign to..."/></div></div>
+        <button class="btn bp" onclick="addShIt()">+ Add</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API='https://script.google.com/macros/s/AKfycbxvE1MRcKuT5xPE-xDtEg43ji_X6IPMzdt4w9Wuwi2oTHOBBZOAl_zR_b_x3i4ZJHkOaQ/exec';
+const PASS='ram58';
+let user=null,adm=false,lang='en';
+let cEvId=null,cVId=null,cVNm=null;
+let cT=[],cK=[],cE=[],cV=[];
+const chkSVG=`<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5,5 4,7.5 8.5,2"/></svg>`;
+const pm={high:'bh',med:'bm2',low:'bl2'};const pl={high:'High',med:'Medium',low:'Low'};
+
+function setLang(l,b){lang=l;document.querySelectorAll('.lbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');}
+function setAL(l,b){lang=l;document.querySelectorAll('.lm button').forEach(x=>x.classList.remove('active'));b.classList.add('active');}
+function loginMember(){
+  const n=document.getElementById('ln').value.trim();
+  if(!n){document.getElementById('lerr').textContent='Naam likhein / Enter your name';return;}
+  user=n;adm=false;enterApp();
+}
+function loginAdmin(){
+  const n=document.getElementById('ln').value.trim();const p=document.getElementById('lp').value.trim();
+  if(!n){document.getElementById('lerr').textContent='Naam likhein';return;}
+  if(p!==PASS){document.getElementById('lerr').textContent='Galat password / Wrong password';return;}
+  user=n;adm=true;enterApp();
+}
+function enterApp(){
+  document.getElementById('ls').classList.remove('active');document.getElementById('as').classList.add('active');
+  document.getElementById('aun').textContent=user;
+  document.getElementById('aab').style.display=adm?'inline-block':'none';
+  document.querySelectorAll('.atb').forEach(e=>e.style.display=adm?'':'none');
+  document.getElementById('v-addf').style.display=adm?'block':'none';
+  document.getElementById('e-addf').style.display=adm?'block':'none';
+  loadAll();logAct('logged in');
+}
+function logout(){
+  user=null;adm=false;
+  document.getElementById('as').classList.remove('active');document.getElementById('ls').classList.add('active');
+  document.getElementById('lp').value='';document.getElementById('lerr').textContent='';
+}
+function sw(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.ntb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');btn.classList.add('active');
+  if(id==='actlog')loadActLog();if(id==='print')loadPrint();
+}
+
+async function ac(p){try{const r=await fetch(API+'?'+new URLSearchParams(p));return await r.json();}catch(e){return{error:e};}}
+async function rd(s){const r=await ac({action:'read',sheet:s});return r.data?r.data.slice(1):[];}
+async function wr(s,row){return ac({action:'write',sheet:s,payload:JSON.stringify(row)});}
+async function dl(s,id){return ac({action:'delete',sheet:s,id});}
+async function up(s,id,row){return ac({action:'update',sheet:s,id,payload:JSON.stringify(row)});}
+
+const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const ts=()=>new Date().toLocaleString('en-IN');
+const uid=()=>Date.now().toString();
+const td=()=>new Date().toISOString().split('T')[0];
+
+function dl2(d){if(!d)return null;return Math.ceil((new Date(d)-new Date())/864e5);}
+function cdb(d){
+  const n=dl2(d);if(n===null)return '';
+  if(n<0)return `<span class="ecd cp">${Math.abs(n)} days ago</span>`;
+  if(n===0)return `<span class="ecd cs">Aaj! Today!</span>`;
+  if(n<=3)return `<span class="ecd cs">${n} din baaki</span>`;
+  if(n<=7)return `<span class="ecd cn">${n} din baaki</span>`;
+  return `<span class="ecd co">${n} din baaki</span>`;
+}
+async function logAct(a){try{await wr('activitylog',[uid(),user,a,ts()]);}catch(e){}}
+
+async function loadDB(){
+  const [tasks,kharcha,events,vendors]=await Promise.all([rd('tasks'),rd('kharcha'),rd('events'),rd('vendors')]);
+  cT=tasks;cK=kharcha;cE=events;cV=vendors;
+  const myT=adm?tasks:tasks.filter(r=>r[4]&&r[4].toLowerCase()===user.toLowerCase());
+  const pend=myT.filter(r=>r[6]!=='done').length;
+  const ov=myT.filter(r=>r[6]!=='done'&&r[3]&&r[3]<td()).length;
+  const totK=kharcha.reduce((s,r)=>s+(parseFloat(r[2])||0),0);
+  const todEv=events.filter(r=>r[2]===td()).length;
+  document.getElementById('db-sum').innerHTML=`<div class="sb"><div class="sn">${pend}</div><div class="sl">Pending Tasks</div></div><div class="sb${ov>0?' d':''}"><div class="sn${ov>0?' d':''}">${ov}</div><div class="sl">Overdue</div></div>${adm?`<div class="sb"><div class="sn" style="font-size:14px">${fmt(totK)}</div><div class="sl">Total Kharcha</div></div>`:''}<div class="sb"><div class="sn">${todEv}</div><div class="sl">Events Today</div></div>`;
+  let al='';
+  if(ov>0)al+=`<div class="dba">⚠️ ${ov} task(s) overdue! Tasks tab check karo.</div>`;
+  if(adm){vendors.forEach(v=>{if(v[9]){const d=dl2(v[9]);if(d!==null&&d>=0&&d<=3)al+=`<div class="dbw">💳 ${v[1]} payment due ${d===0?'aaj!':d+' din mein'} — ${fmt(parseFloat(v[8])||0)}</div>`;}});}
+  document.getElementById('db-alerts').innerHTML=al;
+  const up2=events.filter(r=>r[2]&&r[2]>=td()).sort((a,b)=>a[2]>b[2]?1:-1).slice(0,4);
+  document.getElementById('db-up').innerHTML=up2.length?`<div style="font-size:13px;font-weight:500;color:var(--txm);margin-bottom:8px">Upcoming Events</div>`+up2.map(r=>`<div class="dbe"><div><div style="font-size:14px;font-weight:500">${r[1]}</div><div style="font-size:12px;color:var(--txl)">${r[2]||'—'} ${r[3]?'at '+r[3]:''} • ${r[4]||'—'}</div></div>${cdb(r[2])}</div>`).join(''):'';
+}
+
+async function loadTasks(){
+  const rows=cT.length?cT:await rd('tasks');cT=rows;
+  const el=document.getElementById('t-list');
+  const myR=adm?rows:rows.filter(r=>r[4]&&r[4].toLowerCase()===user.toLowerCase());
+  const tot=myR.length,done=myR.filter(r=>r[6]==='done').length,ov=myR.filter(r=>r[6]!=='done'&&r[3]&&r[3]<td()).length;
+  document.getElementById('t-sum').innerHTML=`<div class="sb"><div class="sn">${tot}</div><div class="sl">Total</div></div><div class="sb s"><div class="sn s">${done}</div><div class="sl">Done</div></div><div class="sb${ov>0?' d':''}"><div class="sn${ov>0?' d':''}">${ov}</div><div class="sl">Overdue</div></div>`;
+  if(!myR.length){el.innerHTML=`<div class="empty">📋 Koi kaam nahi.</div>`;return;}
+  el.innerHTML=myR.map(r=>{
+    const [id,tit,ras,ddt,asgn,addby,stat,stmp,dtm,ack,pri]=r;
+    const isDone=stat==='done';const isOv=!isDone&&ddt&&ddt<td();
+    const isAck=ack==='yes';const isMe=asgn&&asgn.toLowerCase()===user.toLowerCase();
+    const canDel=adm||(addby&&addby.toLowerCase()===user.toLowerCase());
+    return `<div class="it${isOv?' ov':''}${!isAck&&isMe&&!isDone?' pa':''}">
+      <div class="itp">
+        <div class="chk${isDone?' done':''}" onclick="togTask('${id}','${isDone?'pending':'done'}','${ras}','${tit}','${pri||'med'}',this)">${isDone?chkSVG:''}</div>
+        <div style="flex:1;margin-left:10px">
+          <div class="iti${isDone?' done':''}">${tit}</div>
+          <div class="im">
+            <span class="badge br">${ras}</span>
+            <span class="badge ${pm[pri||'med']}">${pl[pri||'med']}</span>
+            ${asgn?`<span>→ <b>${asgn}</b></span>`:''}
+            ${ddt?`<span>📅 ${ddt}${dtm?' '+dtm:''}</span>`:''}
+            ${isOv?`<span class="otg">⚠️ Overdue</span>`:''}
+            ${isAck?`<span class="acktg">✓ Acknowledged</span>`:isMe&&!isDone?`<span class="pktg">Pending Ack</span>`:''}
+          </div>
+          ${isMe&&!isDone&&!isAck?`<button class="btn bs2 bsm" style="margin-top:8px" onclick="ackTask('${id}','${ras}','${tit}','${pri||'med'}')">✓ Accept & Acknowledge</button>`:''}
+        </div>
+        ${canDel?`<button class="db" onclick="delIt('tasks','${id}',rldT)">✕</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+async function addTask(){
+  const t=document.getElementById('t-tit').value.trim();if(!t)return;
+  await wr('tasks',[uid(),t,document.getElementById('t-ras').value,document.getElementById('t-dt').value,document.getElementById('t-asgn').value.trim(),user,'pending',ts(),document.getElementById('t-tm').value,'no',document.getElementById('t-pri').value]);
+  ['t-tit','t-asgn','t-dt','t-tm'].forEach(id=>document.getElementById(id).value='');
+  logAct(`added task: ${t}`);cT=[];await loadTasks();
+}
+async function togTask(id,ns,ras,tit,pri,el){
+  el.classList.toggle('done');el.innerHTML=ns==='done'?chkSVG:'';
+  await up('tasks',id,[id,tit,ras,'','','',ns,ts(),'','',pri]);
+  logAct(`task "${tit}" → ${ns}`);cT=[];await loadTasks();
+}
+async function ackTask(id,ras,tit,pri){
+  await up('tasks',id,[id,tit,ras,'','','','',ts(),'','yes',pri]);
+  logAct(`acknowledged: ${tit}`);cT=[];await loadTasks();
+}
+async function rldT(){cT=[];await loadTasks();}
+
+async function loadKharcha(){
+  const rows=cK.length?cK:await rd('kharcha');cK=rows;
+  const el=document.getElementById('k-list');
+  const gt=rows.reduce((s,r)=>s+(parseFloat(r[2])||0),0);
+  const myR=rows.filter(r=>r[4]&&r[4].toLowerCase()===user.toLowerCase());
+  const mt=myR.reduce((s,r)=>s+(parseFloat(r[2])||0),0);
+  document.getElementById('k-gt').textContent=fmt(gt);document.getElementById('k-mt').textContent=fmt(mt);
+  const show=adm?rows:myR;
+  if(!show.length){el.innerHTML=`<div class="empty">💰 Koi kharcha nahi.</div>`;return;}
+  el.innerHTML=show.map(r=>{
+    const [id,desc,amt,cat,pb,ras,stmp]=r;
+    const canDel=adm||(pb&&pb.toLowerCase()===user.toLowerCase());
+    return `<div class="it"><div class="itp"><div style="flex:1"><div class="iti">${desc}</div><div class="im"><span class="badge bc">${cat}</span><span class="badge br">${ras}</span><span>by <b>${pb||'—'}</b></span>${stmp?`<span style="font-size:11px;color:var(--txl)">${stmp}</span>`:''}</div></div><div style="text-align:right;flex-shrink:0;margin-left:8px"><div style="font-size:15px;font-weight:500;color:var(--cyd)">${fmt(parseFloat(amt)||0)}</div>${canDel?`<button class="db" onclick="delIt('kharcha','${id}',rldK)">✕</button>`:''}</div></div></div>`;
+  }).join('');
+}
+async function addKharcha(){
+  const d=document.getElementById('k-dsc').value.trim();const a=parseFloat(document.getElementById('k-amt').value);
+  if(!d||isNaN(a)||a<=0)return;
+  await wr('kharcha',[uid(),d,a,document.getElementById('k-cat').value,user,document.getElementById('k-ras').value,ts()]);
+  document.getElementById('k-dsc').value='';document.getElementById('k-amt').value='';
+  logAct(`kharcha: ${d} — ${fmt(a)}`);cK=[];await loadKharcha();
+}
+async function rldK(){cK=[];await loadKharcha();}
+
+async function loadVendors(){
+  const rows=cV.length?cV:await rd('vendors');cV=rows;
+  const el=document.getElementById('v-list');
+  if(!rows.length){el.innerHTML=`<div class="empty">🏪 Koi vendor nahi.</div>`;return;}
+  el.innerHTML=rows.map(r=>{
+    const [id,nm,cat,ph,ras,mn,tot,adv,rem,ddt,adt,nt]=r;
+    const remaining=(parseFloat(tot)||0)-(parseFloat(adv)||0);
+    const d=dl2(ddt);const soon=d!==null&&d>=0&&d<=3;
+    return `<div class="vc${soon?' ds':''}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+        <div><div class="vn">${nm}${soon?` <span class="badge bdd">Due Soon!</span>`:''}</div><div class="vct">${cat} — <span class="badge br" style="font-size:10px">${ras}</span></div></div>
+        <div style="display:flex;gap:6px"><button class="btn bi bsm" onclick="openSh('${id}','${nm}')">🛒 List</button>${adm?`<button class="db" onclick="delIt('vendors','${id}',rldV)">✕</button>`:''}</div>
+      </div>
+      <div class="vr"><span class="vlb">📞 Phone</span><span class="vv"><a href="tel:${ph}" style="color:var(--cy)">${ph||'—'}</a></span></div>
+      ${mn?`<div class="vr"><span class="vlb">Menu/Details</span><span class="vv">${mn}</span></div>`:''}
+      ${adm?`<div class="vr"><span class="vlb">Total</span><span class="vv">${fmt(parseFloat(tot)||0)}</span></div>
+      <div class="vr"><span class="vlb">Advance</span><span class="vv" style="color:var(--sg)">${fmt(parseFloat(adv)||0)}${adt?' ('+adt+')':''}</span></div>
+      <div class="vr"><span class="vlb">Remaining</span><span class="vv" style="color:var(--dg)">${fmt(remaining)}${ddt?' — Due: '+ddt:''}</span></div>
+      ${nt?`<div class="vr"><span class="vlb">Notes</span><span class="vv">${nt}</span></div>`:''}`:''}</div>`;
+  }).join('');
+}
+async function addVendor(){
+  const nm=document.getElementById('v-nm').value.trim();if(!nm)return;
+  const tot=parseFloat(document.getElementById('v-tot').value)||0;const adv=parseFloat(document.getElementById('v-adv').value)||0;
+  await wr('vendors',[uid(),nm,document.getElementById('v-cat').value,document.getElementById('v-ph').value.trim(),document.getElementById('v-ras').value,document.getElementById('v-mn').value.trim(),tot,adv,tot-adv,document.getElementById('v-ddt').value,document.getElementById('v-adt').value,document.getElementById('v-nt').value.trim(),ts()]);
+  ['v-nm','v-ph','v-mn','v-nt','v-tot','v-adv','v-ddt','v-adt'].forEach(id=>document.getElementById(id).value='');
+  logAct(`added vendor: ${nm}`);cV=[];await loadVendors();
+}
+async function rldV(){cV=[];await loadVendors();}
+
+async function openSh(vid,vnm){
+  cVId=vid;cVNm=vnm;
+  document.getElementById('sh-mod-tit').textContent=`🛒 ${vnm}`;
+  document.getElementById('sh-add').style.display=adm?'block':'none';
+  document.getElementById('sh-mod').classList.add('open');
+  await rndSh();
+}
+async function rndSh(){
+  const rows=await rd('shopping');const items=rows.filter(r=>r[1]===cVId);
+  const el=document.getElementById('sh-mod-body');
+  if(!items.length){el.innerHTML=`<div class="empty">Koi item nahi. Admin add karega.</div>`;return;}
+  el.innerHTML=items.map(r=>{
+    const [id,vid,vn,item,asgn,stat]=r;const bought=stat==='bought';
+    return `<div class="shi"><input type="checkbox" id="si-${id}" ${bought?'checked':''} onchange="togSh('${id}','${item}','${asgn}',this)"/><label for="si-${id}" class="${bought?'bought':''}">${item}${asgn?` <span style="color:var(--txl);font-size:12px">→ ${asgn}</span>`:''}</label>${adm?`<button class="db" onclick="delShIt('${id}')">✕</button>`:''}</div>`;
+  }).join('');
+}
+async function addShIt(){
+  const it=document.getElementById('sh-it').value.trim();if(!it)return;
+  await wr('shopping',[uid(),cVId,cVNm,it,document.getElementById('sh-asgn').value.trim(),'pending',ts()]);
+  document.getElementById('sh-it').value='';document.getElementById('sh-asgn').value='';
+  await rndSh();
+}
+async function togSh(id,item,asgn,el){
+  const ns=el.checked?'bought':'pending';
+  await up('shopping',id,[id,cVId,cVNm,item,asgn,ns,ts()]);
+  logAct(`shopping "${item}" → ${ns}`);await rndSh();
+}
+async function delShIt(id){await dl('shopping',id);await rndSh();}
+
+async function loadEvents(){
+  const rows=cE.length?cE:await rd('events');cE=rows;
+  const el=document.getElementById('e-list');
+  if(!rows.length){el.innerHTML=`<div class="empty">🎉 Koi event nahi.</div>`;return;}
+  el.innerHTML=[...rows].sort((a,b)=>a[2]>b[2]?1:-1).map(r=>{
+    const [id,ras,dt,tm,vn,rsp,dr]=r;
+    return `<div class="ec"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="flex:1"><div class="er">${ras}</div>${cdb(dt)}<div style="font-size:13px;color:var(--txm);margin-top:6px">📅 ${dt||'—'} ${tm?'at '+tm:''}</div><div style="font-size:13px;color:var(--txm)">📍 ${vn||'—'}</div><div style="font-size:13px;color:var(--txm)">👤 ${rsp||'—'}</div>${dr?`<div style="font-size:13px;color:var(--txm)">👗 ${dr}</div>`:''}</div><div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;margin-left:8px"><button class="btn bi bsm" onclick="openEv('${id}')">Details</button>${adm?`<button class="db" onclick="delIt('events','${id}',rldE)">✕</button>`:''}</div></div></div>`;
+  }).join('');
+}
+async function openEv(id){
+  cEvId=id;const rows=await rd('events');const r=rows.find(x=>x[0]===id);if(!r)return;
+  const [eid,ras,dt,tm,vn,rsp,dr,dtl,cmRaw]=r;
+  let cms=[];try{cms=cmRaw?JSON.parse(cmRaw):[];}catch(e){}
+  document.getElementById('ev-mod-tit').textContent=ras;
+  document.getElementById('ev-mod-body').innerHTML=`<div class="vr"><span class="vlb">Date</span><span class="vv">${dt||'—'}</span></div><div class="vr"><span class="vlb">Time</span><span class="vv">${tm||'—'}</span></div><div class="vr"><span class="vlb">Venue</span><span class="vv">${vn||'—'}</span></div><div class="vr"><span class="vlb">Responsible</span><span class="vv">${rsp||'—'}</span></div><div class="vr"><span class="vlb">Dress Code</span><span class="vv">${dr||'—'}</span></div>${dtl?`<div style="margin-top:10px;font-size:14px;color:var(--tx);line-height:1.6;background:var(--cyl);padding:10px;border-radius:8px">${dtl}</div>`:''}`;
+  document.getElementById('ev-cmts').innerHTML=cms.length?cms.map(c=>`<div class="nc" style="margin-bottom:6px"><div class="ntx">${c.text}</div><div class="nmt">— ${c.by} • ${c.time}</div></div>`).join(''):'';
+  document.getElementById('ev-mod').classList.add('open');
+}
+async function addEvCmt(){
+  const text=document.getElementById('ev-cmt').value.trim();if(!text||!cEvId)return;
+  const rows=await rd('events');const r=rows.find(x=>x[0]===cEvId);if(!r)return;
+  let cms=[];try{cms=r[8]?JSON.parse(r[8]):[];}catch(e){}
+  cms.push({by:user,text,time:new Date().toLocaleString('en-IN')});
+  const upd=[...r];upd[8]=JSON.stringify(cms);
+  await up('events',cEvId,upd);document.getElementById('ev-cmt').value='';
+  logAct(`commented on ${r[1]}`);cE=[];await openEv(cEvId);
+}
+async function addEvent(){
+  const ras=document.getElementById('e-ras').value;
+  await wr('events',[uid(),ras,document.getElementById('e-dt').value,document.getElementById('e-tm').value,document.getElementById('e-vn').value.trim(),document.getElementById('e-rsp').value.trim(),document.getElementById('e-dr').value.trim(),document.getElementById('e-dtl').value.trim(),'[]',ts()]);
+  ['e-vn','e-rsp','e-dr','e-dtl','e-dt','e-tm'].forEach(id=>document.getElementById(id).value='');
+  logAct(`added event: ${ras}`);cE=[];await loadEvents();
+}
+async function rldE(){cE=[];await loadEvents();}
+
+async function loadNotes(){
+  const rows=await rd('notes');const el=document.getElementById('n-list');
+  if(!rows.length){el.innerHTML=`<div class="empty">📝 Koi note nahi.</div>`;return;}
+  el.innerHTML=[...rows].reverse().map(r=>{
+    const [id,nt,by,stmp]=r;const canDel=adm||(by&&by.toLowerCase()===user.toLowerCase());
+    return `<div class="nc"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="ntx">${nt}</div>${canDel?`<button class="db" onclick="delNote('${id}')">✕</button>`:''}</div><div class="nmt">✍️ ${by||'—'} • ${stmp||''}</div></div>`;
+  }).join('');
+}
+async function addNote(){
+  const t=document.getElementById('n-txt').value.trim();if(!t)return;
+  await wr('notes',[uid(),t,user,ts()]);document.getElementById('n-txt').value='';logAct('added note');await loadNotes();
+}
+async function delNote(id){if(!confirm('Delete karo?'))return;await dl('notes',id);await loadNotes();}
+
+async function loadClothes(){
+  const rows=await rd('clothes');const el=document.getElementById('cl-list');
+  const tot=rows.reduce((s,r)=>s+(parseFloat(r[3])||0),0);
+  el.innerHTML=(rows.length?`<div class="tbar"><div><div class="tlbl">Total Clothes & Jewelry</div><div class="tamt">${fmt(tot)}</div></div></div>`:'')+
+  (rows.length?rows.map(r=>{
+    const [id,cat,it,amt,nt]=r;
+    return `<div class="it"><div class="itp"><div style="flex:1"><div class="iti">${it}</div><div class="im"><span class="badge bc">${cat}</span>${nt?`<span>${nt}</span>`:''}</div></div><div style="text-align:right;flex-shrink:0"><div style="font-size:15px;font-weight:500;color:var(--cyd)">${fmt(parseFloat(amt)||0)}</div><button class="db" onclick="delIt('clothes','${id}',loadClothes)">✕</button></div></div></div>`;
+  }).join(''):`<div class="empty">👗 Koi item nahi.</div>`);
+}
+async function addClothes(){
+  const it=document.getElementById('cl-it').value.trim();if(!it)return;
+  await wr('clothes',[uid(),document.getElementById('cl-cat').value,it,parseFloat(document.getElementById('cl-am').value)||0,document.getElementById('cl-nt').value.trim(),user,ts()]);
+  ['cl-it','cl-am','cl-nt'].forEach(id=>document.getElementById(id).value='');
+  logAct(`added clothes: ${it}`);await loadClothes();
+}
+
+async function loadGuests(){
+  const rows=await rd('guestcount');const el=document.getElementById('gc-list');
+  const tot=rows.reduce((s,r)=>s+(parseInt(r[2])||0),0);
+  el.innerHTML=(rows.length?`<div class="tbar"><div><div class="tlbl">Total Approx Guests</div><div class="tamt">${tot}</div></div></div>`:'')+
+  (rows.length?rows.map(r=>{
+    const [id,ras,cnt,nt]=r;
+    return `<div class="it"><div class="itp"><div style="flex:1"><div class="iti">${ras}</div>${nt?`<div class="im">${nt}</div>`:''}</div><div style="display:flex;align-items:center;gap:10px;flex-shrink:0"><div style="font-size:20px;font-weight:500;color:var(--cyd);font-family:'Playfair Display',serif">~${cnt}</div><button class="db" onclick="delIt('guestcount','${id}',loadGuests)">✕</button></div></div></div>`;
+  }).join(''):`<div class="empty">👥 Koi count nahi.</div>`);
+}
+async function addGuest(){
+  const cnt=document.getElementById('gc-cnt').value;if(!cnt)return;
+  await wr('guestcount',[uid(),document.getElementById('gc-ras').value,cnt,document.getElementById('gc-nt').value.trim(),ts()]);
+  document.getElementById('gc-cnt').value='';document.getElementById('gc-nt').value='';await loadGuests();
+}
+
+async function loadActLog(){
+  const rows=await rd('activitylog');const el=document.getElementById('al-list');
+  if(!rows.length){el.innerHTML=`<div class="empty">Koi activity nahi.</div>`;return;}
+  el.innerHTML=[...rows].reverse().map(r=>`<div class="ai"><div class="ad"></div><div><div class="at2"><b>${r[1]}</b> — ${r[2]}</div><div class="at3">${r[3]}</div></div></div>`).join('');
+}
+async function clearLog(){
+  if(!confirm('Clear all log?'))return;const rows=await rd('activitylog');
+  for(const r of rows)await dl('activitylog',r[0]);await loadActLog();
+}
+
+async function loadPrint(){
+  const [tasks,kharcha,vendors,events,clothes]=await Promise.all([rd('tasks'),rd('kharcha'),rd('vendors'),rd('events'),rd('clothes')]);
+  const totK=kharcha.reduce((s,r)=>s+(parseFloat(r[2])||0),0);
+  const totC=clothes.reduce((s,r)=>s+(parseFloat(r[3])||0),0);
+  document.getElementById('pr-cnt').innerHTML=`
+    <div class="ps"><h3>Summary</h3><div>Total Kharcha: <b>${fmt(totK)}</b></div><div>Clothes & Jewelry: <b>${fmt(totC)}</b></div><div>Tasks: <b>${tasks.length}</b> (Pending: ${tasks.filter(r=>r[6]!=='done').length})</div><div>Vendors: <b>${vendors.length}</b></div><div>Events: <b>${events.length}</b></div></div>
+    <div class="ps"><h3>All Tasks</h3>${tasks.map(r=>`<div style="padding:5px 0;border-bottom:1px solid var(--bd);font-size:13px">${r[6]==='done'?'✅':'⬜'} <b>${r[1]}</b> — ${r[2]} — ${r[4]||'Unassigned'}${r[3]?' | 📅 '+r[3]:''}</div>`).join('')}</div>
+    <div class="ps"><h3>All Kharcha</h3>${kharcha.map(r=>`<div style="padding:5px 0;border-bottom:1px solid var(--bd);font-size:13px"><b>${r[1]}</b> — ${fmt(parseFloat(r[2])||0)} by ${r[4]||'—'} [${r[3]}]</div>`).join('')}<div style="font-weight:500;margin-top:8px">Grand Total: ${fmt(totK)}</div></div>
+    <div class="ps"><h3>All Vendors</h3>${vendors.map(r=>`<div style="padding:5px 0;border-bottom:1px solid var(--bd);font-size:13px"><b>${r[1]}</b> (${r[2]}) — ${r[3]} | Total: ${fmt(parseFloat(r[6])||0)} | Adv: ${fmt(parseFloat(r[7])||0)} | Rem: ${fmt((parseFloat(r[6])||0)-(parseFloat(r[7])||0))}</div>`).join('')}</div>
+    <div class="ps"><h3>All Events</h3>${[...events].sort((a,b)=>a[2]>b[2]?1:-1).map(r=>`<div style="padding:5px 0;border-bottom:1px solid var(--bd);font-size:13px"><b>${r[1]}</b> — ${r[2]||'—'} ${r[3]?'at '+r[3]:''} — ${r[4]||'—'} — ${r[5]||'—'}${r[6]?' | 👗 '+r[6]:''}</div>`).join('')}</div>
+    <div class="ps"><h3>Clothes & Jewelry</h3>${clothes.map(r=>`<div style="padding:5px 0;border-bottom:1px solid var(--bd);font-size:13px"><b>${r[2]}</b> (${r[1]}) — ${fmt(parseFloat(r[3])||0)}${r[4]?' | '+r[4]:''}</div>`).join('')}<div style="font-weight:500;margin-top:8px">Total: ${fmt(totC)}</div></div>`;
+}
+function expTxt(){
+  const el=document.getElementById('pr-cnt');
+  const blob=new Blob([el.innerText],{type:'text/plain'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='shaadi-planner.txt';a.click();
+}
+
+async function delIt(sheet,id,fn){
+  if(!confirm('Delete karo? / Sure?'))return;await dl(sheet,id);if(typeof fn==='function')await fn();
+}
+function cm(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.mov').forEach(m=>m.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');}));
+
+async function loadAll(){
+  await loadDB();
+  loadTasks();loadKharcha();loadVendors();loadEvents();loadNotes();
+  if(adm){loadClothes();loadGuests();}
+}
+</script>
+</body>
+</html>
